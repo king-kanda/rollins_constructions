@@ -10,7 +10,7 @@ export default function Footer({ home = '' }) {
         <li><a href={`${home}#contact`}>Book a site visit</a></li>
         <li><a href="/privacy.html">Privacy policy</a></li>
       </ul>
-      <p>© {new Date().getFullYear()} Rollins Construction</p>
+      <p>Designed and built by <a href="https://okandasteven.me/" rel="noopener">okanda_steven</a> © 2026</p>
     </footer>
   )
 }

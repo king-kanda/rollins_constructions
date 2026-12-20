@@ -8,7 +8,7 @@ const HOOK = { x: 598, y: 336 }
 
 // Where the camera stands before the scroll, for any screen shape.
 // The crane has to clear the header on wide screens and the buttons on tall ones.
-function wideShot(w, h, copyBottom) {
+function wideShot(w, h, copyBottom, head) {
   const aspect = w / h
   if (aspect < 0.9) {
     const free = Math.max(200, h - copyBottom - 10)
@@ -17,7 +17,7 @@ function wideShot(w, h, copyBottom) {
     return { w: vw, cx: vw > 700 ? Math.max(655, 1078 - vw / 2) : 655, cy: 895 - vh / 2 }
   }
   // The wall stands 45% across, which leaves the left side clear for the headline.
-  const vw = Math.max(1280, ((695 * h) / (h - 76)) * aspect)
+  const vw = Math.max(1280, ((695 * h) / (h - head)) * aspect)
   return { w: vw, cx: 383 + vw * 0.05, cy: 895 - vw / aspect / 2 }
 }
 
@@ -29,11 +29,13 @@ export default function Hero() {
     const svg = scene.current
     const copy = root.current.querySelector('.hero-copy')
     const cam = { t: 0 }
+    const bar = document.querySelector('header')
     const draw = () => {
       const W = svg.clientWidth
       const H = svg.clientHeight
       if (!W || !H) return
-      const a = wideShot(W, H, copy.offsetTop + copy.offsetHeight)
+      const head = bar.offsetHeight
+      const a = wideShot(W, H, copy.offsetTop + copy.offsetHeight, head)
       const end = 13 * Math.min(1, W / H)
       const w = a.w * (end / a.w) ** cam.t
       const k = (w - end) / (a.w - end)
@@ -78,6 +80,8 @@ export default function Hero() {
         draw()
       }
     })
+    // The built page arrives before this script. Show the scene once the camera is set.
+    document.documentElement.classList.remove('booting')
     document.fonts?.ready.then(() => { draw(); ScrollTrigger.refresh() })
     return () => ro.disconnect()
   }, { scope: root })

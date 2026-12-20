@@ -1,5 +1,13 @@
 // Everything the company needs to edit lives in this file.
 
+export const site = {
+  name: 'Rollins Construction',
+  description: 'Rollins Construction builds houses, apartments, offices, schools and roads in Kenya.',
+  // TODO Rollins: the live address, e.g. 'https://www.example.co.ke'. The canonical link,
+  // the share image and the sitemap need it.
+  url: null,
+}
+
 export const contact = {
   // TODO Rollins: fill these in. Anything left as null is hidden from visitors,
   // and the enquiry form cannot send until whatsapp is set.
