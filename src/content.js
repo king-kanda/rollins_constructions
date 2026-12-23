@@ -5,7 +5,7 @@ export const site = {
   description: 'Rollins Construction builds houses, apartments, offices, schools and roads in Kenya.',
   // TODO Rollins: the live address, e.g. 'https://www.example.co.ke'. The canonical link,
   // the share image and the sitemap need it.
-  url: 'https://rollinsconstructions.vercel.app',
+  url: 'https://www.rollinsconstruction.co.ke',
 }
 
 // '0718 132 793' becomes 'tel:+254718132793', so the link also works from abroad.
