@@ -47,7 +47,7 @@ export default function Header({ home = '' }) {
     document.documentElement.classList.toggle('menu-open', open)
     if (!open) return
     const esc = (e) => e.key === 'Escape' && setOpen(false)
-    const wide = window.matchMedia('(min-width: 980px)')
+    const wide = window.matchMedia('(min-width: 1100px)')
     const close = () => setOpen(false)
     window.addEventListener('keydown', esc)
     wide.addEventListener('change', close)

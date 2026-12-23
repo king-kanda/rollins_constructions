@@ -42,8 +42,9 @@ export default function Contact({ plan }) {
       `Plan: ${describe(plan)}`,
       form.note.trim() && `Notes: ${form.note.trim()}`,
     ].filter(Boolean).join('\n')
-    if (!contact.whatsapp) return setSent(text)
-    window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
+    if (contact.whatsapp) return window.open(`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
+    if (contact.email) window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent('Site visit request')}&body=${encodeURIComponent(text)}`
+    setSent(text)
   }
 
   const field = (id, label, extra = {}) => {
@@ -58,13 +59,6 @@ export default function Contact({ plan }) {
     )
   }
 
-  const details = [
-    ['Phone', contact.phone, contact.phone && `tel:${contact.phone.replace(/\s/g, '')}`],
-    ['Email', contact.email, contact.email && `mailto:${contact.email}`],
-    ['Office', contact.office],
-    ['NCA registration', contact.nca],
-  ].filter(([, value]) => value)
-
   return (
     <section className="contact" id="contact">
         <div className="contact-grid">
@@ -78,22 +72,19 @@ export default function Contact({ plan }) {
               <div><dt>Guide cost</dt><dd>KES {guide.low} to {guide.high}</dd></div>
             </dl>
             <p className="change"><a href="#plan">Change the estimate</a></p>
-            {details.length > 0 && <dl>
-              {details.map(([k, v, href]) => (
-                <div key={k}><dt>{k}</dt><dd>{href ? <a href={href}>{v}</a> : v}</dd></div>
-              ))}
-            </dl>}
           </div>
           <form onSubmit={submit} noValidate>
             {field('name', 'Your name', { autoComplete: 'name' })}
             {field('phone', 'Phone number', { type: 'tel', autoComplete: 'tel', inputMode: 'tel' })}
             {field('place', 'Plot location (optional)')}
             {field('note', 'Anything else (optional)', { rows: 3 })}
-            <button className="btn" type="submit">{contact.whatsapp ? 'Send on WhatsApp' : 'Send enquiry'}</button>
+            <button className="btn" type="submit">{contact.whatsapp ? 'Send on WhatsApp' : contact.email ? 'Send by email' : 'Send enquiry'}</button>
             <p className="hint">We use these details to answer your enquiry. Read the <a href="/privacy.html">privacy policy</a>.</p>
             {sent && (
               <div className="sent" role="status">
-                <p>This message was not sent, because the site has no WhatsApp number yet.</p>
+                <p>{contact.email
+                  ? <>Your email app should open with this message. If it doesn't, copy it and send it to <a href={`mailto:${contact.email}`}>{contact.email}</a>.</>
+                  : 'This message was not sent, because the site has no WhatsApp number yet.'}</p>
                 <pre>{sent}</pre>
               </div>
             )}

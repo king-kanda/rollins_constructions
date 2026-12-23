@@ -8,7 +8,7 @@ import { createServer } from 'vite'
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error', ssr: { noExternal: ['gsap', '@gsap/react'] } })
 try {
-  const { site, contact, services } = await vite.ssrLoadModule('/src/content.js')
+  const { site, contact, services, telLink } = await vite.ssrLoadModule('/src/content.js')
   const url = site.url?.replace(/\/+$/, '')
   const pages = [
     { file: 'index.html', path: '/', component: '/src/App.jsx', business: true },
@@ -25,7 +25,7 @@ try {
     url: url && `${url}/`,
     image: url && `${url}/og.jpg`,
     logo: url && `${url}/icon.png`,
-    telephone: contact.phone ?? undefined,
+    telephone: contact.phone ? telLink(contact.phone).slice(4) : undefined,
     email: contact.email ?? undefined,
     address: contact.office ? { '@type': 'PostalAddress', streetAddress: contact.office, addressCountry: 'KE' } : undefined,
     makesOffer: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, description: s.text } })),

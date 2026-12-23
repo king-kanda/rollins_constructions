@@ -8,12 +8,15 @@ export const site = {
   url: null,
 }
 
+// '0718 132 793' becomes 'tel:+254718132793', so the link also works from abroad.
+export const telLink = (phone) => `tel:${phone.replace(/\D/g, '').replace(/^0/, '+254')}`
+
 export const contact = {
   // TODO Rollins: fill these in. Anything left as null is hidden from visitors,
-  // and the enquiry form cannot send until whatsapp is set.
-  phone: null, // e.g. '+254 712 345 678'
-  whatsapp: null, // digits only, e.g. '254712345678'
-  email: null,
+  // The enquiry form sends on WhatsApp once whatsapp is set, and by email until then.
+  phone: '0718 132 793',
+  whatsapp: null, // digits only, e.g. '254712345678'. Until it is set, the form sends by email.
+  email: 'rollinsconstruction7@gmail.com',
   office: null,
   nca: null, // NCA registration number and category
 }

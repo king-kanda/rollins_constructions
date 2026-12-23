@@ -1,4 +1,4 @@
-import { contact } from './content.js'
+import { contact, telLink } from './content.js'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 
@@ -6,10 +6,11 @@ import Footer from './components/Footer.jsx'
 // section 29 (what people must be told) and section 48 (transfers out of Kenya).
 // TODO Rollins: have this checked by a lawyer, and update it if the site starts
 // using analytics, email forms or any other service that handles visitor details.
-const UPDATED = '20 December 2026'
+const UPDATED = '23 December 2026'
+const app = contact.whatsapp ? 'WhatsApp' : 'your email app'
 
 const ways = [
-  contact.phone && <>call <a href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></>,
+  contact.phone && <>call <a href={telLink(contact.phone)}>{contact.phone}</a></>,
   contact.email && <>email <a href={`mailto:${contact.email}`}>{contact.email}</a></>,
   contact.office && <>visit us at {contact.office}</>,
 ].filter(Boolean)
@@ -43,11 +44,13 @@ export default function PrivacyPage() {
         <p>We do not sell your details or use them for advertising.</p>
 
         <h2>How the form works</h2>
-        <p>The form opens WhatsApp with your message filled in. Nothing reaches us until you press send in WhatsApp. This website does not keep a copy of what you type.</p>
+        <p>The form opens {app} with your message filled in. Nothing reaches us until you press send there. This website does not keep a copy of what you type.</p>
 
         <h2>Who else handles your details</h2>
         <ul>
-          <li>WhatsApp, owned by Meta, carries your message and may process it outside Kenya under <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener">its own privacy policy</a>.</li>
+          {contact.whatsapp
+            ? <li>WhatsApp, owned by Meta, carries your message and may process it outside Kenya under <a href="https://www.whatsapp.com/legal/privacy-policy" rel="noopener">its own privacy policy</a>.</li>
+            : <li>Email you send us passes through your email provider and ours, Gmail. Google may process it outside Kenya under <a href="https://policies.google.com/privacy" rel="noopener">its own privacy policy</a>.</li>}
           <li>The company that hosts this website may record technical details such as your IP address, to keep the site running and secure.</li>
           <li>Architects, engineers, subcontractors or county offices may receive details they need for your project. We share only what that work requires.</li>
           <li>Public authorities receive details when the law requires us to give them.</li>

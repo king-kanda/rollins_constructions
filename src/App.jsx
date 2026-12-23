@@ -8,6 +8,7 @@ import Services from './components/Services.jsx'
 import Street from './components/Street.jsx'
 import Planner from './components/Planner.jsx'
 import Contact from './components/Contact.jsx'
+import ContactUs from './components/ContactUs.jsx'
 
 export default function App() {
   const [plan, setPlan] = useState({ type: 'home', floors: buildTypes.home.floors, area: buildTypes.home.start, finish: 'mid' })
@@ -48,6 +49,7 @@ export default function App() {
           </ul>
         </section>
         <Contact plan={plan} />
+        <ContactUs />
       </main>
       <Footer />
     </>
